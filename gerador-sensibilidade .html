@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Sensi | Nexus Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        fundo: '#08060B',
+                        vidro: 'rgba(12, 8, 20, 0.70)',
+                        neon: '#FF2A3C',
+                        neonFraco: 'rgba(255, 42, 60, 0.20)',
+                    },
+                    fontFamily: {
+                        destaque: ['"Segoe UI"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: #08060B;
+            background-image: 
+                radial-gradient(circle at top, rgba(255, 42, 60, 0.15) 0%, transparent 55%),
+                linear-gradient(rgba(255, 42, 60, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 42, 60, 0.05) 1px, transparent 1px);
+            background-size: 100% 100%, 40px 40px, 40px 40px;
+            min-height: 100vh;
+        }
+        .glass {
+            background: rgba(12, 8, 20, 0.70);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 42, 60, 0.18);
+        }
+        .neon-text {
+            color: #FF2A3C;
+            text-shadow: 0 0 8px rgba(255, 42, 60, 0.6), 0 0 16px rgba(255, 42, 60, 0.35);
+        }
+        .neon-border {
+            box-shadow: 0 0 12px rgba(255, 42, 60, 0.35), inset 0 0 8px rgba(255, 42, 60, 0.1);
+        }
+        select, input, button {
+            transition: all 0.3s ease;
+        }
+        select:focus, input:focus, button:hover {
+            box-shadow: 0 0 12px rgba(255, 42, 60, 0.5);
+            border-color: #FF2A3C;
+        }
+    </style>
+</head>
+<body class="font-destaque flex flex-col items-center justify-center p-4">
+
+    <!-- Cabeçalho -->
+    <header class="w-full max-w-md mb-6 text-center">
+        <img src="https://i.imgur.com/OJ8bN4x.jpeg" alt="Nexus Sensi " class="w-36 mx-auto mb-3 rounded-md shadow-[0_0_15px_rgba(255,42,60,0.4)]">
+        <h1 class="text-3xl font-bold neon-text mb-1">NEXUS SENSI </h1>
+        <p class="text-gray-300 text-sm flex items-center justify-center gap-1">
+            <i class="fa fa-tiktok" style="color:#FF2A3C;"></i> @lojanexusstoree
+        </p>
+    </header>
+
+    <!-- Caixa Principal -->
+    <main class="glass neon-border w-full max-w-md rounded-2xl p-6">
+        <h2 class="text-xl text-center text-white mb-5 font-semibold">Sensibilidade Baixa e Alta </h2>
+
+        <!-- Seleção Marca + Modelo -->
+        <div class="space-y-4 mb-6">
+            <div>
+                <label class="text-gray-200 text-sm mb-1 block">Selecione a Marca</label>
+                <select id="marca" class="w-full bg-black/40 border border-[#ff2a3c50] text-white p-3 rounded-lg outline-none">
+                    <option value="">Selecione...</option>
+                    <option value="samsung">Samsung</option>
+                    <option value="xiaomi">Xiaomi</option>
+                    <option value="motorola">Motorola</option>
+                    <option value="iphone">iPhone</option>
+                    <option value="outro">Outro</option>
+                </select>
+            </div>
+
+            <div>
+                <label class="text-gray-200 text-sm mb-1 block">Digite o Modelo do Celular</label>
+                <input type="text" id="modelo" placeholder="Ex: A54, Redmi Note 12, Moto G54..." class="w-full bg-black/40 border border-[#ff2a3c50] text-white p-3 rounded-lg outline-none">
+            </div>
+        </div>
+
+        <!-- Área de Resultado -->
+        <div id="resultado" class="hidden space-y-4 mb-5">
+            <!-- Sensibilidade Baixa -->
+            <div class="bg-black/30 border border-[#ff2a3c30] rounded-xl p-4">
+                <h3 class="text-[#FF2A3C] font-semibold mb-3 text-center"> Sensibilidade Baixa</h3>
+                <div class="grid grid-cols-2 gap-3 text-gray-100 text-sm">
+                    <div>Geral: <span class="text-white font-medium" id="geralB"></span></div>
+                    <div>Ponto Vermelho: <span class="text-white font-medium" id="pontoB"></span></div>
+                    <div>Mira 2x: <span class="text-white font-medium" id="mira2B"></span></div>
+                    <div>Mira 4x: <span class="text-white font-medium" id="mira4B"></span></div>
+                    <div>Sniper: <span class="text-white font-medium" id="sniperB"></span></div>
+                    <div>DPI: <span class="text-white font-medium" id="dpiB"></span></div>
+                </div>
+            </div>
+
+            <!-- Sensibilidade Alta -->
+            <div class="bg-black/30 border border-[#ff2a3c30] rounded-xl p-4">
+                <h3 class="text-[#FF2A3C] font-semibold mb-3 text-center"> Sensibilidade Alta</h3>
+                <div class="grid grid-cols-2 gap-3 text-gray-100 text-sm">
+                    <div>Geral: <span class="text-white font-medium" id="geralA"></span></div>
+                    <div>Ponto Vermelho: <span class="text-white font-medium" id="pontoA"></span></div>
+                    <div>Mira 2x: <span class="text-white font-medium" id="mira2A"></span></div>
+                    <div>Mira 4x: <span class="text-white font-medium" id="mira4A"></span></div>
+                    <div>Sniper: <span class="text-white font-medium" id="sniperA"></span></div>
+                    <div>DPI: <span class="text-white font-medium" id="dpiA"></span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Botão Gerar -->
+        <button id="gerar" class="w-full bg-[#FF2A3C] hover:bg-[#ff4757] text-white font-bold py-3 rounded-lg">
+            Gerar Configuracoes 
+        </button>
+    </main>
+
+    <script>
+        // Base com Baixa e Alta
+        const dados = {
+            samsung: { 
+                baixa: { geral:120, ponto:82, mira2:80, mira4:75, sniper:50, dpi:400 },
+                alta: { geral:198, ponto:170, mira2:132, mira4:128, sniper:60, dpi:480 }
+            },
+            xiaomi: { 
+                baixa: { geral:90, ponto:88, mira2:85, mira4:80, sniper:55, dpi:480 },
+                alta: { geral:190, ponto:158, mira2:175, mira4:138, sniper:65, dpi:550 }
+            },
+            motorola: { 
+                baixa: { geral:100, ponto:80, mira2:78, mira4:72, sniper:48, dpi:380 },
+                alta: { geral:195, ponto:187, mira2:120, mira4:145, sniper:55, dpi:550 }
+            },
+            iphone: { 
+                baixa: { geral:98, ponto:75, mira2:72, mira4:68, sniper:42, dpi:2 },
+                alta: { geral:190, ponto:183, mira2:200,mira4:200, sniper:50, dpi:2 }
+            },
+            outro: { 
+                baixa: { geral:84, ponto:81, mira2:79, mira4:74, sniper:49, dpi:390 },
+                alta: { geral:197, ponto:124, mira2:91, mira4:167, sniper:62, dpi:460 }
+            }
+        };
+
+        const selMarca = document.getElementById('marca');
+        const inpModelo = document.getElementById('modelo');
+        const btnGerar = document.getElementById('gerar');
+        const areaRes = document.getElementById('resultado');
+
+        selMarca.addEventListener('change', () => areaRes.classList.add('hidden'));
+        inpModelo.addEventListener('input', () => areaRes.classList.add('hidden'));
+
+        btnGerar.addEventListener('click', () => {
+            if(!selMarca.value || inpModelo.value.trim() === ''){
+                alert('Escolha a marca e digite o modelo!');
+                return;
+            }
+            const cfg = dados[selMarca.value];
+            
+            // Baixa
+            document.getElementById('geralB').textContent = cfg.baixa.geral;
+            document.getElementById('pontoB').textContent = cfg.baixa.ponto;
+            document.getElementById('mira2B').textContent = cfg.baixa.mira2;
+            document.getElementById('mira4B').textContent = cfg.baixa.mira4;
+            document.getElementById('sniperB').textContent = cfg.baixa.sniper;
+            document.getElementById('dpiB').textContent = cfg.baixa.dpi;
+
+            // Alta
+            document.getElementById('geralA').textContent = cfg.alta.geral;
+            document.getElementById('pontoA').textContent = cfg.alta.ponto;
+            document.getElementById('mira2A').textContent = cfg.alta.mira2;
+            document.getElementById('mira4A').textContent = cfg.alta.mira4;
+            document.getElementById('sniperA').textContent = cfg.alta.sniper;
+            document.getElementById('dpiA').textContent = cfg.alta.dpi;
+
+            areaRes.classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
